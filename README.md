@@ -2,6 +2,17 @@
 
 GitHub Action to split test files based on JUnit XML reports, as [`circleci tests split --split-by=timings`](https://circleci.com/docs/use-the-circleci-cli-to-split-tests/#split-by-timing-data).
 
+## Differences from upstream
+
+This repository is a fork of [r7kamura/split-tests-by-timings](https://github.com/r7kamura/split-tests-by-timings). The differences are:
+
+- Adds the `globs` input to pass multiple glob patterns for one test pool (see [Splitting browser and non-browser specs](#splitting-browser-and-non-browser-specs)).
+    - `glob` is no longer required when `globs` is set. If both are set, `globs` takes precedence.
+    - Each pattern is passed to `split-test` as a quoted `--tests-glob` argument, so it is not expanded by the shell.
+- Moves the splitting logic from inline shell in `action.yml` to `scripts/split-tests`, and passes inputs via environment variables instead of interpolating them into the script.
+- Adds CI that validates `action.yml`, runs shell tests (`test/split-tests-test.sh`), and runs ShellCheck.
+- Releases are published from this repository, so use `s4na/split-tests-by-timings@v0` instead of `r7kamura/split-tests-by-timings@v0`.
+
 ## Usage
 
 ### Inputs
