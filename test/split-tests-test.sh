@@ -57,6 +57,16 @@ reports
 spec/**/*_spec.rb' "$(cat "$work_dir/split-test-args")" "uses the legacy glob input"
 assert_equals 'paths=spec/models/user_spec.rb ' "$(cat "$work_dir/github-output")" "writes relative space-separated paths"
 
+work_dir="$tmp_dir/project[1];app"
+make_fake_work_dir "$work_dir"
+cat > "$work_dir/split-test" <<'SH'
+#!/usr/bin/env bash
+printf '%s\n' "$PWD/spec/a_spec.rb" "spec/b_spec.rb"
+printf '%s' "$PWD/spec/c_spec.rb"
+SH
+run_split_tests "$work_dir" env INPUT_GLOB='spec/**/*_spec.rb' INPUT_GLOBS=''
+assert_equals 'paths=spec/a_spec.rb spec/b_spec.rb spec/c_spec.rb ' "$(cat "$work_dir/github-output")" "strips a literal working directory prefix"
+
 work_dir="$tmp_dir/multiple-globs"
 make_fake_work_dir "$work_dir"
 run_split_tests "$work_dir" env INPUT_GLOB='spec/**/*_spec.rb' INPUT_GLOBS=$'  spec/system/**/*_spec.rb  \n\nspec/models/**/*_spec.rb\n'

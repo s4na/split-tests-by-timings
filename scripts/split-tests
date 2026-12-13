@@ -32,8 +32,9 @@ PATHS=$(
     --node-index "${INPUT_INDEX}" \
     --node-total "${INPUT_TOTAL}" \
     "${split_args[@]}" |
-    sed "s;^$(pwd)/;;" |
-    tr '\n' ' '
+    while IFS= read -r path || [ -n "$path" ]; do
+      printf '%s ' "${path#"$PWD"/}"
+    done
 )
 
 echo "paths=${PATHS}"
