@@ -34,8 +34,10 @@ runs:
   using: composite
   steps:
     - run: |
-        curl -L --output split-test https://github.com/mtsmfm/split-test/releases/download/v1.1.0/split-test-${{ inputs.architecture }}-unknown-linux-gnu
+        curl --fail --location --output split-test "https://github.com/mtsmfm/split-test/releases/download/v1.2.0/split-test-${ARCHITECTURE}-unknown-linux-gnu"
         chmod +x split-test
+      env:
+        ARCHITECTURE: ${{ inputs.architecture }}
       shell: bash
       working-directory: ${{ inputs.working-directory }}
     - id: split-tests
